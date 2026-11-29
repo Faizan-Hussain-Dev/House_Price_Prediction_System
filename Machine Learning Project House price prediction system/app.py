@@ -1,10 +1,8 @@
 import mysql.connector
 import streamlit as st
 
-
-# ---------------------------------------------------------
 # 1. BASIC DATABASE CONNECTION FUNCTION
-# ---------------------------------------------------------
+
 def connect_db():
     connection = mysql.connector.connect(
         host="localhost",
@@ -14,10 +12,8 @@ def connect_db():
     )
     return connection
 
-
-# ---------------------------------------------------------
 # 2. FUNCTION TO REGISTER A NEW USER (SIGN UP)
-# ---------------------------------------------------------
+
 def register_user(full_name, username, email, password):
     conn = connect_db()
     cursor = conn.cursor()
@@ -41,10 +37,8 @@ def register_user(full_name, username, email, password):
     conn.close()
     return True
 
-
-# ---------------------------------------------------------
 # 3. FUNCTION TO VERIFY USER CREDENTIALS (LOGIN)
-# ---------------------------------------------------------
+
 def login_user(username, password):
     conn = connect_db()
     cursor = conn.cursor()
@@ -57,10 +51,8 @@ def login_user(username, password):
     conn.close()
     return result
 
-
-# ---------------------------------------------------------
 # 4. MAIN DASHBOARD UI (SHOWN AFTER LOGIN)
-# ---------------------------------------------------------
+
 def show_dashboard():
     st.title("🏠 Housing Price Prediction System")
     st.subheader("Machine Learning Project")
@@ -128,9 +120,8 @@ def show_dashboard():
             )
 
 
-# ---------------------------------------------------------
 # 5. MAIN APP FLOW (SIGN UP & LOGIN INTERFACE)
-# ---------------------------------------------------------
+
 def main():
     st.set_page_config(page_title="Housing Price Prediction", page_icon="🏠", layout="wide")
 
