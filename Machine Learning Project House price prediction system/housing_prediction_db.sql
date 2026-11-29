@@ -1,4 +1,4 @@
--- 1. Create the database for your project
+-- 1. Create the database for ML project
 CREATE DATABASE IF NOT EXISTS housing_prediction_db;
 
 -- 2. Select the database
